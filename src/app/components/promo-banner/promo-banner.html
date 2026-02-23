@@ -1,0 +1,33 @@
+<section class="promo-section">
+  <div class="container">
+    <div class="promo-banner">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="section-badge">PROMOÇÃO RELÂMPAGO</div>
+          <div class="promo-title">ATÉ <span>80% OFF</span><br>EM JOGOS SELECIONADOS</div>
+          <p class="promo-description">Não perca essa chance. Oferta por tempo limitado!</p>
+          
+          <div class="promo-countdown" *ngIf="countdownTime">
+            <div class="countdown-unit">
+              <div class="countdown-num">{{ countdownTime.formattedHours }}</div>
+              <div class="countdown-label">Horas</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-num">{{ countdownTime.formattedMinutes }}</div>
+              <div class="countdown-label">Minutos</div>
+            </div>
+            <div class="countdown-unit">
+              <div class="countdown-num">{{ countdownTime.formattedSeconds }}</div>
+              <div class="countdown-label">Segundos</div>
+            </div>
+          </div>
+          
+          <button class="btn-promo-neon mt-3" (click)="viewOffers()">VER OFERTAS</button>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex justify-content-center align-items-center promo-icon">
+          🎮
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

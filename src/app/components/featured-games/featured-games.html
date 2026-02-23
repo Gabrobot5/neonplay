@@ -1,0 +1,49 @@
+<section class="featured-section">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <div class="section-badge">EM ALTA AGORA</div>
+        <h2 class="section-title">MAIS VENDIDOS</h2>
+      </div>
+      <a href="#" class="link-neon d-none d-md-block">Ver todos →</a>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-sm-6 col-lg-3" *ngFor="let game of games">
+        <div class="game-card">
+          <div class="game-thumb" [style.background]="'linear-gradient(135deg, #1a0a2e, #0a1a2e)'">
+            <span *ngIf="game.badge" 
+                  class="game-badge" 
+                  [ngClass]="getBadgeClass(game.badge.type)">
+              {{ game.badge.text }}
+            </span>
+            <span class="game-icon">{{ game.imageIcon }}</span>
+          </div>
+          <div class="game-card-body">
+            <div class="game-title">{{ game.title }}</div>
+            <div class="game-genre">{{ game.genre }}</div>
+            <div class="star-rating mt-1">
+              <span *ngFor="let star of getStars(5)">
+                <i class="bi" [ngClass]="star <= game.rating ? 'bi-star-fill' : 'bi-star'"></i>
+              </span>
+              <span class="rating-count">({{ game.rating }})</span>
+            </div>
+            <div class="game-price-row">
+              <div>
+                <span *ngIf="game.originalPrice" class="price-original">
+                  {{ game.originalPrice | currency:'BRL':'symbol':'1.2-2' }}
+                </span>
+                <span class="price-current">
+                  {{ game.currentPrice | currency:'BRL':'symbol':'1.2-2' }}
+                </span>
+              </div>
+              <button class="btn-add-cart" (click)="addToCart(game)">
+                <i class="bi bi-cart-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

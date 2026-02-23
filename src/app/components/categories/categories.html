@@ -1,0 +1,17 @@
+<section class="categories-section">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="section-badge">NAVEGAR POR GÊNERO</div>
+      <h2 class="section-title">CATEGORIAS</h2>
+    </div>
+    <div class="row g-3 mt-2">
+      <div class="col-6 col-md-4 col-lg-2" *ngFor="let category of categories">
+        <div class="category-card" (click)="selectCategory(category.id)">
+          <span class="cat-icon">{{ category.icon }}</span>
+          <div class="cat-name">{{ category.name }}</div>
+          <div class="cat-count">{{ category.gameCount }} jogos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

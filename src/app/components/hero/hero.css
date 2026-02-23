@@ -1,0 +1,235 @@
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 4rem 0;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+.hero-glow-1 {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,245,255,0.12) 0%, transparent 70%);
+  top: -100px; left: -200px;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.hero-glow-2 {
+  position: absolute;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,0,102,0.1) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation: pulse 4s ease-in-out infinite 2s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.hero-tag {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--neon2);
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-tag::before {
+  content: '';
+  display: inline-block;
+  width: 30px; height: 2px;
+  background: var(--neon2);
+  box-shadow: 0 0 8px var(--neon2);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255,255,255,0.15);
+}
+
+.hero-title .accent {
+  color: var(--neon);
+  text-shadow: 0 0 30px var(--neon), 0 0 60px rgba(0,245,255,0.4);
+}
+
+.hero-title .accent2 {
+  color: var(--neon2);
+  text-shadow: 0 0 30px var(--neon2);
+}
+
+.hero-sub {
+  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-top: 1.5rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary-neon {
+  background: var(--neon);
+  color: var(--bg);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  padding: 0.8rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(0,245,255,0.4);
+}
+
+.btn-primary-neon:hover {
+  background: #fff;
+  box-shadow: 0 0 40px rgba(0,245,255,0.8);
+  transform: translateY(-2px);
+}
+
+.btn-ghost-neon {
+  background: transparent;
+  color: var(--text);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  padding: 0.8rem 2.5rem;
+  border: 1px solid var(--muted);
+  cursor: pointer;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  transition: all 0.3s;
+}
+
+.btn-ghost-neon:hover {
+  border-color: var(--neon);
+  color: var(--neon);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.stat-item .stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: var(--neon);
+  text-shadow: 0 0 15px rgba(0,245,255,0.5);
+  line-height: 1;
+}
+
+.stat-item .stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero-cards-container {
+  position: relative;
+  width: 380px;
+  height: 400px;
+}
+
+.hero-card-top {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  width: 260px;
+  background: var(--surface);
+  border: 1px solid rgba(0,245,255,0.2);
+  padding: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.hero-card-bottom {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 240px;
+  background: var(--surface2);
+  border: 1px solid rgba(255,0,102,0.2);
+  padding: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.hero-card-image {
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(135deg, #1a0a2e, #0a1a2e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+}
+
+.hero-card-bottom .hero-card-image {
+  height: 120px;
+  background: linear-gradient(135deg, #2e0a0a, #1a0a1a);
+  font-size: 2.5rem;
+}
+
+.hero-card-content {
+  padding: 0.8rem 0 0;
+}
+
+.hero-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  color: #fff;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+.hero-card-bottom .hero-card-title {
+  font-size: 1rem;
+}
+
+.hero-card-genre {
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.hero-card-price {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem;
+  color: var(--neon);
+  margin-top: 0.5rem;
+  text-shadow: 0 0 10px var(--neon);
+}
+
+.hero-card-bottom .hero-card-price {
+  font-size: 1.3rem;
+  color: var(--neon2);
+  text-shadow: 0 0 10px var(--neon2);
+}

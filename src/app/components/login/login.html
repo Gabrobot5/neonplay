@@ -1,0 +1,208 @@
+<div class="login-wrapper">
+  <!-- Minimal top bar -->
+  <div class="login-top-bar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="navbar-brand">NEONPLAY</span>
+      <button class="back-btn" (click)="goBack()">
+        <i class="bi bi-arrow-left"></i> VOLTAR
+      </button>
+    </div>
+  </div>
+
+  <div class="login-page">
+    <div class="login-bg"></div>
+
+    <div class="login-card">
+      <div class="scanline"></div>
+
+      <div class="login-header">
+        <div class="login-logo">NEONPLAY</div>
+        <div class="login-subtitle">// ACESSO AO SISTEMA //</div>
+      </div>
+
+      <div class="login-body">
+
+        <!-- Tabs -->
+        <div class="login-tabs">
+          <button class="tab-btn" 
+                  [class.active]="activeTab === 'login'"
+                  (click)="setActiveTab('login')">
+            ENTRAR
+          </button>
+          <button class="tab-btn" 
+                  [class.active]="activeTab === 'register'"
+                  (click)="setActiveTab('register')">
+            CRIAR CONTA
+          </button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" *ngIf="activeTab === 'login'">
+
+          <div class="form-group">
+            <label class="form-label-neon" for="email">Usuário / E-mail</label>
+            <div class="input-group-neon">
+              <input type="email" 
+                     class="form-control-neon" 
+                     id="email" 
+                     formControlName="email"
+                     placeholder="seu@email.com"
+                     [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+              <button type="button" class="input-icon-btn">
+                <i class="bi bi-person"></i>
+              </button>
+            </div>
+            <div class="form-feedback" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+              E-mail inválido
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label-neon" for="password">Senha</label>
+            <div class="input-group-neon">
+              <input type="password" 
+                     class="form-control-neon" 
+                     id="password" 
+                     formControlName="password"
+                     placeholder="••••••••"
+                     [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+              <button type="button" class="input-icon-btn" (click)="togglePasswordVisibility('password')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="form-feedback" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+              Senha deve ter ao menos 6 caracteres
+            </div>
+          </div>
+
+          <div class="login-options">
+            <label class="form-check-neon">
+              <input type="checkbox" formControlName="remember">
+              <span class="form-check-label-neon">Lembrar-me</span>
+            </label>
+            <a href="#" class="link-neon">Esqueceu a senha?</a>
+          </div>
+
+          <div class="form-feedback error" *ngIf="loginError">
+            {{ loginError }}
+          </div>
+
+          <button type="submit" class="btn-login-submit" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'ACESSANDO...' : 'ENTRAR AGORA' }}
+          </button>
+
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()" *ngIf="activeTab === 'register'">
+
+          <div class="form-group">
+            <label class="form-label-neon" for="reg-name">Nome Completo</label>
+            <div class="input-group-neon">
+              <input type="text" 
+                     class="form-control-neon" 
+                     id="reg-name" 
+                     formControlName="name"
+                     placeholder="Seu nome"
+                     [class.is-invalid]="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+              <button type="button" class="input-icon-btn">
+                <i class="bi bi-person"></i>
+              </button>
+            </div>
+            <div class="form-feedback" *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+              Nome completo é obrigatório (mín. 3 caracteres)
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label-neon" for="reg-email">E-mail</label>
+            <div class="input-group-neon">
+              <input type="email" 
+                     class="form-control-neon" 
+                     id="reg-email" 
+                     formControlName="email"
+                     placeholder="seu@email.com"
+                     [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              <button type="button" class="input-icon-btn">
+                <i class="bi bi-envelope"></i>
+              </button>
+            </div>
+            <div class="form-feedback" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              E-mail inválido
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label-neon" for="reg-password">Senha</label>
+            <div class="input-group-neon">
+              <input type="password" 
+                     class="form-control-neon" 
+                     id="reg-password" 
+                     formControlName="password"
+                     placeholder="Mín. 8 caracteres"
+                     [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+              <button type="button" class="input-icon-btn" (click)="togglePasswordVisibility('reg-password')">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            
+            <!-- Password strength -->
+            <div class="strength-container" *ngIf="registerForm.get('password')?.value">
+              <div class="strength-bar">
+                <div class="strength-segment" 
+                     *ngFor="let i of [1,2,3,4]" 
+                     [style.background]="getStrengthBarColor(i)"></div>
+              </div>
+              <div class="strength-label" [style.color]="getStrengthBarColor(passwordStrength.score)">
+                {{ passwordStrength.message }}
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-check-neon">
+              <input type="checkbox" formControlName="terms">
+              <span class="form-check-label-neon">
+                Aceito os <a href="#" class="link-neon">Termos de Uso</a> e 
+                <a href="#" class="link-neon">Política de Privacidade</a>
+              </span>
+            </label>
+            <div class="form-feedback" *ngIf="registerForm.get('terms')?.invalid && registerForm.get('terms')?.touched">
+              Você deve aceitar os termos para continuar
+            </div>
+          </div>
+
+          <div class="form-feedback error" *ngIf="registerError">
+            {{ registerError }}
+          </div>
+
+          <button type="submit" class="btn-login-submit register-btn" [disabled]="isSubmitting">
+            {{ isSubmitting ? 'CRIANDO CONTA...' : 'CRIAR MINHA CONTA' }}
+          </button>
+
+        </form>
+
+        <div class="divider-text">OU ENTRAR COM</div>
+
+        <div class="social-login">
+          <button class="btn-social"><i class="bi bi-google" style="color:#ea4335;"></i> Google</button>
+          <button class="btn-social"><i class="bi bi-steam" style="color:#c7d5e0;"></i> Steam</button>
+          <button class="btn-social"><i class="bi bi-discord" style="color:#5865f2;"></i> Discord</button>
+        </div>
+
+      </div>
+
+      <div class="login-footer">
+        <span *ngIf="activeTab === 'login'">
+          Ainda não tem conta? 
+          <span class="link-neon" (click)="switchToRegisterTab()">Cadastre-se grátis</span>
+        </span>
+        <span *ngIf="activeTab === 'register'">
+          Já tem conta? 
+          <span class="link-neon" (click)="switchToLoginTab()">Entrar agora</span>
+        </span>
+      </div>
+
+    </div>
+  </div>
+</div>

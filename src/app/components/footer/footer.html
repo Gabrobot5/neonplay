@@ -1,0 +1,68 @@
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">NEONPLAY</div>
+        <p class="footer-desc">Sua loja de jogos digitais com os melhores preços, maior variedade e entrega instantânea. Jogue mais, pague menos.</p>
+        <div class="social-icons">
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-discord"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitch"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4 class="footer-heading">LOJA</h4>
+        <ul class="footer-links">
+          <li><a href="#">Todos os Jogos</a></li>
+          <li><a href="#">Novidades</a></li>
+          <li><a href="#">Promoções</a></li>
+          <li><a href="#">Pré-venda</a></li>
+          <li><a href="#">DLCs</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h4 class="footer-heading">SUPORTE</h4>
+        <ul class="footer-links">
+          <li><a href="#">Central de Ajuda</a></li>
+          <li><a href="#">Reembolsos</a></li>
+          <li><a href="#">Conta</a></li>
+          <li><a href="#">Privacidade</a></li>
+          <li><a href="#">Termos de Uso</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h4 class="footer-heading">NEWSLETTER</h4>
+        <p style="color:var(--muted); font-size:0.85rem; line-height:1.5;">Receba promoções exclusivas e lançamentos em primeira mão.</p>
+        <div class="newsletter-input-group">
+          <input type="email" 
+                 class="newsletter-input" 
+                 placeholder="seu@email.com"
+                 [(ngModel)]="newsletterEmail">
+          <button class="newsletter-btn" (click)="onNewsletterSubmit()">ASSINAR</button>
+        </div>
+        <div style="margin-top:1.2rem;">
+          <p style="font-size:0.75rem; color:var(--muted); margin-bottom:0.5rem; font-family:'Share Tech Mono', monospace; letter-spacing:1px;">PAGAMENTOS ACEITOS</p>
+          <div class="payment-icons">
+            <span class="payment-icon">VISA</span>
+            <span class="payment-icon">MASTER</span>
+            <span class="payment-icon">PIX</span>
+            <span class="payment-icon">BOLETO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© {{ currentYear }} NEONPLAY — TODOS OS DIREITOS RESERVADOS</div>
+      <div class="d-flex align-items-center gap-3">
+        <span style="font-size:0.75rem; color:var(--muted);">🔒 SSL SEGURO</span>
+        <span style="font-size:0.75rem; color:var(--muted);">⚡ ENTREGA INSTANTÂNEA</span>
+      </div>
+    </div>
+  </div>
+</footer>

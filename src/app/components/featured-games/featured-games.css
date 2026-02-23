@@ -1,0 +1,168 @@
+.featured-section {
+  padding: 5rem 0;
+}
+
+.section-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--neon2);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 3px;
+  color: #fff;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 60%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon), transparent);
+  box-shadow: 0 0 10px var(--neon);
+}
+
+.link-neon {
+  color: var(--neon);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: text-shadow 0.3s;
+  cursor: pointer;
+}
+
+.link-neon:hover {
+  text-shadow: 0 0 10px var(--neon);
+}
+
+.game-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0,245,255,0.4);
+  box-shadow: 0 10px 40px rgba(0,245,255,0.1), 0 0 0 1px rgba(0,245,255,0.1);
+}
+
+.game-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: var(--surface2);
+  position: relative;
+  overflow: hidden;
+}
+
+.game-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--surface2), var(--bg));
+}
+
+.game-icon {
+  position: relative;
+  z-index: 1;
+}
+
+.game-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  z-index: 2;
+}
+
+.badge-hot { background: var(--neon2); color: #fff; }
+.badge-new { background: var(--neon); color: var(--bg); }
+.badge-sale { background: var(--neon3); color: var(--bg); }
+
+.game-card-body {
+  padding: 1rem;
+}
+
+.game-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.game-genre {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.star-rating {
+  color: var(--neon3);
+  font-size: 0.75rem;
+}
+
+.rating-count {
+  color: var(--muted);
+  font-size: 0.7rem;
+  margin-left: 0.3rem;
+}
+
+.game-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.8rem;
+}
+
+.price-original {
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-right: 0.5rem;
+}
+
+.price-current {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: var(--neon);
+  text-shadow: 0 0 10px rgba(0,245,255,0.4);
+}
+
+.btn-add-cart {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+}
+
+.btn-add-cart:hover {
+  background: var(--neon);
+  color: var(--bg);
+  border-color: var(--neon);
+  box-shadow: 0 0 15px rgba(0,245,255,0.4);
+}
