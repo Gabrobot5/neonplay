@@ -1,0 +1,52 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "SHADOW REALM",
+      "genre": "RPG • AÇÃO • AVENTURA",
+      "category": "RPG",
+      "currentPrice": 89.90,
+      "originalPrice": 149.90,
+      "rating": 4.9,
+      "ratingCount": 1250,
+      "imageIcon": "⚔️",
+      "badge": { "type": "hot", "text": "🔥 HOT" }
+    },
+    {
+      "id": 2,
+      "title": "GALAXY CONQUEST",
+      "genre": "ESTRATÉGIA • SCI-FI",
+      "category": "AÇÃO",
+      "currentPrice": 119.90,
+      "originalPrice": null,
+      "rating": 4.5,
+      "ratingCount": 890,
+      "imageIcon": "🌌",
+      "badge": { "type": "new", "text": "✦ NOVO" }
+    },
+    {
+      "id": 3,
+      "title": "DEAD SILENCE 3",
+      "genre": "TERROR • SURVIVAL",
+      "category": "TERROR",
+      "currentPrice": 29.90,
+      "originalPrice": 99.90,
+      "rating": 4.8,
+      "ratingCount": 2100,
+      "imageIcon": "👻",
+      "badge": { "type": "sale", "text": "-70% OFF" }
+    },
+    {
+      "id": 4,
+      "title": "TURBO RACE X",
+      "genre": "CORRIDA • MULTIPLAYER",
+      "category": "CORRIDA",
+      "currentPrice": 49.90,
+      "originalPrice": null,
+      "rating": 4.3,
+      "ratingCount": 560,
+      "imageIcon": "🏎️",
+      "badge": { "type": "hot", "text": "🔥 HOT" }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<app-header></app-header>
+
+<div class="products-page">
+  <div class="products-container">
+    <div class="products-header">
+      <h1 class="products-title">⚡ PAINEL DE PRODUTOS</h1>
+      <a routerLink="/products/new" class="btn-add">+ NOVO PRODUTO</a>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <p>Carregando produtos...</p>
+    </div>
+
+    <div *ngIf="error" class="error-msg">
+      <p>{{ error }}</p>
+    </div>
+
+    <div *ngIf="!loading && !error" class="products-grid">
+      <div *ngFor="let product of products" class="product-card">
+        <div class="product-icon">{{ product.imageIcon }}</div>
+        <div class="product-info">
+          <span class="product-category">{{ product.category }}</span>
+          <h3 class="product-title">{{ product.title }}</h3>
+          <p class="product-genre">{{ product.genre }}</p>
+          <div class="product-rating">
+            ⭐ {{ product.rating }} ({{ product.ratingCount }} avaliações)
+          </div>
+          <div class="product-prices">
+            <span *ngIf="product.originalPrice" class="price-original">
+              R$ {{ product.originalPrice | number:'1.2-2' }}
+            </span>
+            <span class="price-current">R$ {{ product.currentPrice | number:'1.2-2' }}</span>
+          </div>
+          <span *ngIf="product.badge" class="product-badge badge-{{ product.badge.type }}">
+            {{ product.badge.text }}
+          </span>
+        </div>
+        <div class="product-actions">
+          <a [routerLink]="['/products/edit', product.id]" class="btn-edit">✏️ Editar</a>
+          <button (click)="deleteProduct(product.id!)" class="btn-delete">🗑️ Excluir</button>
+        </div>
+      </div>
+
+      <div *ngIf="products.length === 0" class="empty">
+        <p>Nenhum produto cadastrado ainda.</p>
+        <a routerLink="/products/new" class="btn-add">+ Cadastrar primeiro produto</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap');
 
-/* variáveis  globais */
+/* Importar todas as variáveis e estilos globais */
 :root {
   --bg: #050810;
   --surface: #0a0f1e;
@@ -10,7 +10,7 @@
   --neon3: #ffe600;
   --text: #c8d8f0;
   --muted: #4a5a7a;
-  --border: rgba(0, 245, 255, 0.15);
+  --border: rgba(0,245,255,0.15);
 }
 
 * {
@@ -19,8 +19,7 @@
   padding: 0;
 }
 
-html,
-body {
+html, body {
   height: 100%;
 }
 
@@ -35,10 +34,7 @@ body {
 }
 
 /* Import fonts */
-500;
-600;
-700&family=Share+Tech+Mono&display=swap');
-
+500;600;700&family=Share+Tech+Mono&display=swap');
 
 /* Noise overlay */
 body::before {
@@ -68,26 +64,25 @@ body::before {
   background: var(--neon);
 }
 
-/* Responsivaa utilities */
+/* Responsive utilities */
 @media (max-width: 768px) {
   .hero-stats {
     gap: 1.5rem;
   }
-
+  
   .promo-banner {
     padding: 2rem;
   }
-
+  
   .promo-title {
     font-size: 2rem;
   }
-
-  .login-body,
-  .login-header {
+  
+  .login-body, .login-header {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
-
+  
   .footer-bottom {
     flex-direction: column;
     text-align: center;

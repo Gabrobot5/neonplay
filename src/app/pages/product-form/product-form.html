@@ -1,0 +1,112 @@
+<app-header></app-header>
+
+<div class="form-page">
+  <div class="form-container">
+    <div class="form-header">
+      <a routerLink="/products" class="btn-back">← Voltar</a>
+      <h1 class="form-title">{{ isEditing ? '✏️ EDITAR PRODUTO' : '+ CADASTRAR PRODUTO' }}</h1>
+    </div>
+
+    <div *ngIf="successMsg" class="alert alert-success">{{ successMsg }}</div>
+    <div *ngIf="errorMsg" class="alert alert-error">{{ errorMsg }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="product-form">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Título do Jogo *</label>
+          <input type="text" formControlName="title" placeholder="Ex: SHADOW REALM">
+          <span class="field-error" *ngIf="f['title'].touched && f['title'].errors?.['required']">
+            Título obrigatório
+          </span>
+          <span class="field-error" *ngIf="f['title'].touched && f['title'].errors?.['minlength']">
+            Mínimo 3 caracteres
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Gênero *</label>
+          <input type="text" formControlName="genre" placeholder="Ex: RPG • AÇÃO • AVENTURA">
+          <span class="field-error" *ngIf="f['genre'].touched && f['genre'].errors?.['required']">
+            Gênero obrigatório
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Categoria *</label>
+          <select formControlName="category">
+            <option value="">Selecione...</option>
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+          <span class="field-error" *ngIf="f['category'].touched && f['category'].errors?.['required']">
+            Categoria obrigatória
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Ícone</label>
+          <select formControlName="imageIcon">
+            <option *ngFor="let icon of icons" [value]="icon">{{ icon }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preço Atual (R$) *</label>
+          <input type="number" formControlName="currentPrice" placeholder="89.90" step="0.01">
+          <span class="field-error" *ngIf="f['currentPrice'].touched && f['currentPrice'].errors?.['required']">
+            Preço obrigatório
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Preço Original (R$)</label>
+          <input type="number" formControlName="originalPrice" placeholder="149.90 (opcional)" step="0.01">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Avaliação (0-5) *</label>
+          <input type="number" formControlName="rating" placeholder="4.5" step="0.1" min="0" max="5">
+          <span class="field-error" *ngIf="f['rating'].touched && f['rating'].errors?.['required']">
+            Avaliação obrigatória
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Nº de Avaliações *</label>
+          <input type="number" formControlName="ratingCount" placeholder="1250" min="0">
+          <span class="field-error" *ngIf="f['ratingCount'].touched && f['ratingCount'].errors?.['required']">
+            Campo obrigatório
+          </span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Badge</label>
+          <select formControlName="badgeType">
+            <option *ngFor="let b of badgeTypes" [value]="b.value">{{ b.label }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Texto do Badge</label>
+          <input type="text" formControlName="badgeText" placeholder="Ex: 🔥 HOT">
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a routerLink="/products" class="btn-cancel">Cancelar</a>
+        <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Salvando...' : (isEditing ? 'Salvar Alterações' : 'Cadastrar Produto') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
